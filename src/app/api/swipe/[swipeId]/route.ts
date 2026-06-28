@@ -16,7 +16,7 @@ export async function DELETE(
 
   // Resolve user UUID from email
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: { id: true },
   });
   if (!user) {

@@ -12,7 +12,7 @@ export async function GET() {
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: {
       id: true,
       blockedKeywords: true,

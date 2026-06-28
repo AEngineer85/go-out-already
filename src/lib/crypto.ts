@@ -1,7 +1,17 @@
 import crypto from "crypto";
 
 const ALGORITHM = "aes-256-gcm";
-const KEY = Buffer.from(process.env.ENCRYPTION_KEY || "", "hex");
+function getEncryptionKey(): Buffer {
+  const key = process.env.ENCRYPTION_KEY;
+  if (!key || key.length !== 64) {
+    throw new Error(
+      "ENCRYPTION_KEY must be a 64-character hex string (32 bytes). Generate one with: openssl rand -hex 32"
+    );
+  }
+  return Buffer.from(key, "hex");
+}
+
+const KEY = getEncryptionKey();
 
 export function encrypt(text: string): string {
   const iv = crypto.randomBytes(16);

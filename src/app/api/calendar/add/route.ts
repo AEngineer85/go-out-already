@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
   });
 
   if (!user?.refreshToken) {
@@ -32,9 +32,17 @@ export async function POST(request: NextRequest) {
     process.env.GOOGLE_CLIENT_SECRET
   );
 
-  oauth2Client.setCredentials({
-    refresh_token: decrypt(user.refreshToken),
-  });
+  let refreshToken: string;
+  try {
+    refreshToken = decrypt(user.refreshToken);
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to decrypt credentials. Please re-authenticate." },
+      { status: 401 }
+    );
+  }
+
+  oauth2Client.setCredentials({ refresh_token: refreshToken });
 
   const calendar = google.calendar({ version: "v3", auth: oauth2Client });
 

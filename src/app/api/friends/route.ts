@@ -10,7 +10,7 @@ export async function GET() {
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: { id: true },
   });
   if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
 
   const [currentUser, targetUser] = await Promise.all([
     prisma.user.findUnique({
-      where: { email: session.user.email! },
+      where: { googleId: session.user.id },
       select: { id: true },
     }),
     prisma.user.findUnique({

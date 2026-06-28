@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
 
   // Resolve user + all discovery prefs in one query
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: {
       id: true,
       defaultRadiusMiles: true,

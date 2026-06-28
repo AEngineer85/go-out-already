@@ -19,9 +19,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
   }
 
-  // Resolve the database UUID from the session email (more reliable than googleId/token.sub)
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: { id: true },
   });
   if (!user) {

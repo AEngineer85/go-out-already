@@ -13,7 +13,7 @@ export async function DELETE(
   }
 
   const currentUser = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: { id: true },
   });
   if (!currentUser) {

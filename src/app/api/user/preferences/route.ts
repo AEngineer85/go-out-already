@@ -31,7 +31,7 @@ export async function GET() {
   }
 
   const user = await prisma.user.findUnique({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     select: DISCOVERY_SELECT,
   });
 
@@ -68,7 +68,7 @@ export async function PUT(request: NextRequest) {
   let homeLng: number | null | undefined;
   if (homeZipCode !== undefined) {
     const currentUser = await prisma.user.findUnique({
-      where: { email: session.user.email! },
+      where: { googleId: session.user.id },
       select: { homeZipCode: true },
     });
     if (homeZipCode && homeZipCode !== currentUser?.homeZipCode) {
@@ -82,7 +82,7 @@ export async function PUT(request: NextRequest) {
   }
 
   const updated = await prisma.user.update({
-    where: { email: session.user.email! },
+    where: { googleId: session.user.id },
     data: {
       ...(defaultRadiusMiles != null && { defaultRadiusMiles }),
       ...(defaultReminderMinutes != null && { defaultReminderMinutes }),
