@@ -1,9 +1,19 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Logo } from "@/components/Logo";
 
+const ERROR_MESSAGES: Record<string, string> = {
+  OAuthAccountNotLinked: "This email is already associated with another account.",
+  AccessDenied: "Access denied. Please try again.",
+  ServerError: "Something went wrong on our end. Please try again later.",
+};
+
 export default function SignInPage() {
+  const searchParams = useSearchParams();
+  const error = searchParams.get("error");
+
   return (
     <div className="min-h-screen bg-[#F8F8F6] flex items-center justify-center px-4">
       <div
@@ -19,6 +29,11 @@ export default function SignInPage() {
         <p className="text-[14px] text-[#555555] mb-8">
           Central Ohio events, all in one place.
         </p>
+        {error && (
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-[8px] text-[13px] text-red-700">
+            {ERROR_MESSAGES[error] ?? "An unexpected error occurred. Please try again."}
+          </div>
+        )}
         <button
           onClick={() => signIn("google", { callbackUrl: "/" })}
           className="w-full py-3 bg-[#2563EB] text-white rounded-[12px] text-[14px] font-medium hover:bg-[#185FA5] transition-colors flex items-center justify-center gap-2"

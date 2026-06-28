@@ -27,29 +27,34 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async signIn({ user, account }) {
       if (!account || account.provider !== "google") return false;
 
-      const googleId = account.providerAccountId;
-      const email = user.email!;
-      const refreshToken = account.refresh_token;
+      try {
+        const googleId = account.providerAccountId;
+        const email = user.email!;
+        const refreshToken = account.refresh_token;
 
-      await prisma.user.upsert({
-        where: { googleId },
-        update: {
-          email,
-          name: user.name ?? undefined,
-          image: user.image ?? undefined,
-          ...(refreshToken && { refreshToken: encrypt(refreshToken) }),
-        },
-        create: {
-          googleId,
-          email,
-          name: user.name ?? null,
-          image: user.image ?? null,
-          refreshToken: refreshToken ? encrypt(refreshToken) : null,
-          blockedKeywords: DEFAULT_BLOCKED_KEYWORDS,
-        },
-      });
+        await prisma.user.upsert({
+          where: { googleId },
+          update: {
+            email,
+            name: user.name ?? undefined,
+            image: user.image ?? undefined,
+            ...(refreshToken && { refreshToken: encrypt(refreshToken) }),
+          },
+          create: {
+            googleId,
+            email,
+            name: user.name ?? null,
+            image: user.image ?? null,
+            refreshToken: refreshToken ? encrypt(refreshToken) : null,
+            blockedKeywords: DEFAULT_BLOCKED_KEYWORDS,
+          },
+        });
 
-      return true;
+        return true;
+      } catch (error) {
+        console.error("Sign-in failed:", error);
+        return "/auth/signin?error=ServerError";
+      }
     },
     async session({ session, token }) {
       if (token.sub) {
@@ -66,5 +71,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   pages: {
     signIn: "/auth/signin",
+    error: "/auth/signin",
   },
 });
