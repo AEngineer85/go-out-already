@@ -1,6 +1,6 @@
 const TAG_RULES: Record<string, string[]> = {
   "sporting-events": ["game", "match", "osu", "buckeyes", "clippers", "crew", "blue jackets", "tournament", "athletics"],
-  "races-runs": ["5k", "10k", "half marathon", "marathon", "fun run", "trail run", "race", "color run"],
+  "races-runs": ["5k", "10k", "half marathon", "marathon", "fun run", "trail run", "race", "color run", "cycling", "bike ride", "bike tour", "tour de", "century ride", "gran fondo", "criterium", "triathlon", "duathlon"],
   festivals: ["festival", "fest", "fair", "expo", "celebration", "jubilee"],
   parades: ["parade", "procession", "march", "float", "drill team"],
   "great-for-kids": ["family", "kids", "children", "playground", "youth", "all ages", "kid-friendly"],

@@ -12,7 +12,7 @@ import { scrapeVenueList } from "../sources/schemaOrgScraper";
 import { scrapeHenmick } from "../sources/henmick";
 import { scrapeAlumCreekMarina } from "../sources/alumCreekMarina";
 import { scrapeODNR } from "../sources/odnr";
-import { scrapeUptownWesterville } from "../sources/uptownWesterville";
+import { scrapeTribeSites } from "../sources/tribeEvents";
 import { scrapeVisitDelawareOhio } from "../sources/visitDelawareOhio";
 import { scrapeMainStreetDelaware } from "../sources/mainStreetDelaware";
 import type { RawEvent } from "./types";
@@ -119,7 +119,7 @@ async function _runCrawlInner(crawlLogId: string): Promise<{
     () => runSource("Henmick Farm & Brewery", scrapeHenmick),
     () => runSource("Alum Creek Marina", scrapeAlumCreekMarina),
     () => runSource("Ohio DNR", scrapeODNR),
-    () => runSource("Uptown Westerville", scrapeUptownWesterville),
+    () => runSource("Tribe Events Calendars", scrapeTribeSites),
     () => runSource("Visit Delaware Ohio", scrapeVisitDelawareOhio),
     () => runSource("Main Street Delaware", scrapeMainStreetDelaware),
   ];

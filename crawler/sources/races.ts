@@ -57,6 +57,22 @@ const KNOWN_MAJOR_RACES: RawEvent[] = [
     sourceUrl: "https://capitalcityhalfmarathon.com",
     sourceName: "Capital City Half Marathon",
   },
+  // ── Tour de Buckeye Lake (cycling) — typically mid-August ────────────────
+  // Registration is on RedPodium (JS-rendered) and the org site blocks bots,
+  // so the date is hardcoded. 2026 date: August 15 (10th annual) — confirm
+  // each year at bikebuckeyelake.org/tour-de-buckeye-lake
+  {
+    title: "Tour de Buckeye Lake",
+    description:
+      "Annual cycling tour around the Buckeye Lake region with marked, supported 11, 27, and 63-mile routes for all skill levels, plus a post-ride celebration with live music, food trucks, and a beer garden.",
+    date: "2026-08-15",
+    startTime: "07:00",
+    endTime: "14:30",
+    locationName: "Millersport Lions Park",
+    address: "2900 Chautauqua Blvd, Millersport, OH 43046",
+    sourceUrl: "https://bikebuckeyelake.org/tour-de-buckeye-lake/",
+    sourceName: "Bike Buckeye Lake",
+  },
   // ── Memorial Tournament (PGA Tour) at Muirfield Village ──────────────────
   // Held annually in late May / early June in Dublin, OH.
   // 2026 dates: May 28–31 — verify each year at memorial.org or pgatour.com

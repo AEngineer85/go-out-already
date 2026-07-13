@@ -67,11 +67,15 @@ export const VENUE_LIST: VenueConfig[] = [
   // columbusfoodtruckfest.com/events 404 — festival is seasonal, check base domain
   { url: "https://www.columbusfoodtruckfest.com/", name: "Columbus Food Truck Festival", category: "food" },
 
-  // ── Races ─────────────────────────────────────────────────────────────────
+  // ── Races & Rides ─────────────────────────────────────────────────────────
   // Note: Columbus Marathon (columbusmarathon.com) is Wix/JS-rendered — handled
   // via KNOWN_MAJOR_RACES in races.ts, not here.
   // Capital City Half Marathon — also in KNOWN_MAJOR_RACES
   { url: "https://capitalcityhalfmarathon.com/", name: "Capital City Half Marathon", category: "outdoors" },
+  // Bike Buckeye Lake — Tour de Buckeye Lake + group rides. WordPress; blocks
+  // some bot UAs (also in KNOWN_MAJOR_RACES as a fallback — remove this entry
+  // if it 403s from Render too)
+  { url: "https://bikebuckeyelake.org/tour-de-buckeye-lake/", name: "Bike Buckeye Lake", category: "outdoors" },
 
   // ── Suburban Cities ───────────────────────────────────────────────────────
   // Cities that block crawlers (403) are removed; they are covered by ICS feeds instead.

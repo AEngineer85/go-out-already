@@ -59,12 +59,12 @@ cd crawler && DATABASE_URL="..." npx ts-node --project tsconfig.json src/backfil
 - **ICS Feeds** (~20 sources): Columbus Rec & Parks, Metro Parks, COSI, Columbus Symphony, Short North, Shadowbox Live, city calendars, Columbus Clippers, and more
 - **RSS Feeds**: Local news and media sites
 - **Sports APIs**: Columbus Clippers (MiLB), Blue Jackets (NHL), Columbus Crew, Ohio State
-- **Races**: RunSignUp, OhioRaces.com; **known major events** hardcoded: Columbus Marathon, Capital City Half, Memorial Tournament (PGA Tour, Muirfield Village Golf Club, Dublin OH — rounds 1–4, late May/early June)
+- **Races & Rides**: RunSignUp, OhioRaces.com; **known major events** hardcoded: Columbus Marathon, Capital City Half, Tour de Buckeye Lake (cycling, mid-August, Millersport), Memorial Tournament (PGA Tour, Muirfield Village Golf Club, Dublin OH — rounds 1–4, late May/early June)
 - **Schema.org Venue Scraper**: 50+ curated Central Ohio venues — farms, music, arts, community, outdoor, food, suburban city sites (includes Bridge Park Dublin, Visit Dublin Ohio)
 - **Henmick Farm & Brewery**: Custom Squarespace HTML scraper (live music + special events, Delaware OH)
 - **Alum Creek Marina**: Custom Weebly HTML scraper (live music events, Sunbury OH)
 - **Ohio DNR**: Undocumented ODNR search API — filters ~2000 statewide events to Central Ohio parks (Alum Creek, Hocking Hills, Delaware State Park, etc.)
-- **Uptown Westerville**: Tribe Events Calendar Pro REST API (`/wp-json/tribe/events/v1/events`) — 250+ events, full venue + cost data
+- **Tribe Events Calendars**: The Events Calendar REST API (`/wp-json/tribe/events/v1/events`) across Uptown Westerville (250+ events, full venue + cost data), Visit Fairfield County, and Escape to Buckeye Lake (Buckeye Lake region incl. cycling events)
 - **Visit Delaware Ohio**: WordPress custom post type REST API (`/wp-json/wp/v2/event`) — 1000+ Delaware County events, up to a year out, includes coordinates and addresses
 - **Main Street Delaware**: eventON WordPress plugin — nonce-based admin-ajax calendar scraper (First Fridays, festivals, downtown events)
 - **Note — Delaware OH city calendar** (`delawareohio.net`): Blocked by Akamai WAF on all non-browser requests; not currently crawled
