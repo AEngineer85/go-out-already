@@ -52,7 +52,7 @@ cd crawler && DATABASE_URL="..." npx ts-node --project tsconfig.json src/backfil
 | Email alerts | Nodemailer + Gmail SMTP | Free |
 | Calendar | Google Calendar API v3 | Free |
 | Animation | framer-motion v11, canvas-confetti | — |
-| Scheduler | Render Cron Job | Nightly 2:00 AM ET |
+| Scheduler | Vercel Cron → `/api/crawl/nightly` → Render `/run` | Nightly 6:00 UTC (~2:00 AM ET) |
 
 ## Event Sources
 
@@ -111,6 +111,8 @@ See [PRD.md §12](./PRD.md#12-setup--deployment-guide) for the complete step-by-
 - Crawler start script sets `NODE_OPTIONS=--max-old-space-size=460` as heap ceiling
 - Crawler tsconfig must use `"module": "commonjs"`
 - NextAuth v5 (beta 30): always look up users by `email`, not `session.user.id` — `token.sub` does not match `account.providerAccountId` in this setup
+- Vercel Cron runs two jobs (see `vercel.json`): `/api/ping` keeps Supabase from pausing (requires `SUPABASE_URL` + `SUPABASE_ANON_KEY` — direct Postgres queries don't count as activity), and `/api/crawl/nightly` triggers the Render crawler (requires `CRON_SECRET` + `CRAWLER_URL` + `CRAWLER_SECRET`)
+- Next 14 gotcha: GET route handlers that don't read the request are statically rendered at build time — cron endpoints must set `export const dynamic = "force-dynamic"` or they silently no-op
 
 ## Database Schema Notes
 
